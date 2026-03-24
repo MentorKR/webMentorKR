@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MentorKR | IT Solutions</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+  transition:0.3s;
+}
+
+/* THEMES */
+.dark { background:#0b0b0b; color:#fff; }
+.light { background:#f5f5f5; color:#000; }
+
+/* LAYOUT */
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+h1 { font-size:42px; }
+h2 { font-size:28px; margin-top:60px; }
+
+p { color:#9a9a9a; margin-top:10px; }
+
+.light p { color:#555; }
+
+/* BUTTONS */
+.btn {
+  display:inline-block;
+  margin-top:20px;
+  padding:12px 20px;
+  border-radius:6px;
+  text-decoration:none;
+  background:#fff;
+  color:#000;
+  transition:0.3s;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  opacity:0.9;
+}
+
+/* CARDS */
+.services {
+  margin-top:40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card {
+  padding:25px;
+  border:1px solid #1f1f1f;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  border-color:#fff;
+}
+
+.light .card {
+  border-color:#ddd;
+}
+
+.price { margin-top:10px; font-weight:bold; }
+.note { font-size:14px; margin-top:5px; }
+
+/* CONTACT */
+.contact-buttons a {
+  margin-right:10px;
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 15px;
+  border:1px solid #fff;
+  border-radius:6px;
+  text-decoration:none;
+  color:#fff;
+}
+
+.light .contact-buttons a {
+  border-color:#000;
+  color:#000;
+}
+
+/* BLOCKS */
+.about, .reviews {
+  margin-top:80px;
+  max-width:700px;
+}
+
+/* LANG + THEME */
+.controls {
+  position:fixed;
+  top:20px;
+  left:20px;
+}
+
+.controls button {
+  margin-right:5px;
+  padding:6px 10px;
+  border:none;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+/* ANIMATION */
+.fade-in {
+  opacity:0;
+  transform:translateY(20px);
+  transition:0.8s;
+}
+
+.fade-in.show {
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body class="dark">
+
+<div class="controls">
+<button onclick="setLang('ua')">UA</button>
+<button onclick="setLang('en')">EN</button>
+<button onclick="toggleTheme()">🌗</button>
+</div>
+
+<div class="container">
+
+<h1 class="fade-in" id="title">MentorKR</h1>
+<p class="fade-in" id="subtitle">Development of Telegram bots, automation and payment integrations</p>
+<a href="#contact" class="btn fade-in" id="mainBtn">Contact</a>
+
+<h2 id="servicesTitle">Services</h2>
+
+<div class="services">
+
+<div class="card fade-in">
+<h3 id="botTitle">Telegram bots</h3>
+<p id="botDesc">Custom bots: games, subscriptions, payments, referrals and automation.</p>
+<div class="price">$135+</div>
+<div class="note" id="note1">Price depends on complexity and is discussed individually</div>
+</div>
+
+<div class="card fade-in">
+<h3 id="stripeTitle">Stripe integration</h3>
+<p id="stripeDesc">Payments, webhooks and automation of financial processes.</p>
+<div class="price">$90+</div>
+<div class="note" id="note2">Price depends on complexity and is discussed individually</div>
+</div>
+
+<div class="card fade-in">
+<h3 id="autoTitle">Automation</h3>
+<p id="autoDesc">Business automation with Telegram and integrations.</p>
+<div class="price">$110+</div>
+<div class="note" id="note3">Price depends on complexity and is discussed individually</div>
+</div>
+
+<div class="card fade-in">
+<h3 id="siteTitle">Websites</h3>
+<p id="siteDesc">Landing pages and websites for services.</p>
+<div class="price">$120+</div>
+<div class="note" id="note4">Price depends on complexity and is discussed individually</div>
+</div>
+
+<div class="card fade-in">
+<h3 id="parserTitle">Parsers</h3>
+<p id="parserDesc">Data scraping and automation.</p>
+<div class="price">$100+</div>
+<div class="note" id="note5">Price depends on complexity and is discussed individually</div>
+</div>
+
+<div class="card fade-in">
+<h3 id="fixTitle">Project improvement</h3>
+<p id="fixDesc">Fixing and improving existing systems.</p>
+<div class="price">$70+</div>
+<div class="note" id="note6">Price depends on complexity and is discussed individually</div>
+</div>
+
+</div>
+
+<div class="about fade-in">
+<h2 id="aboutTitle">About</h2>
+<p id="aboutText">
+I develop Telegram bots, automation systems and payment integrations. My goal is to create solutions that bring real value, save time and increase profit.
+</p>
+</div>
+
+<div id="contact" class="fade-in">
+<h2 id="contactTitle">Contact</h2>
+<p id="contactText">Describe your task and I will offer a solution.</p>
+
+<div class="contact-buttons">
+<a href="https://t.me/ТВОЙ_ЮЗЕР">Telegram</a>
+<a href="https://wa.me/XXXXXXXXXXX">WhatsApp</a>
+<a href="https://instagram.com/USERNAME">Instagram</a>
+<a href="mailto:you@email.com">Email</a>
+</div>
+</div>
+
+<div class="reviews fade-in">
+<h2 id="reviewsTitle">Reviews</h2>
+
+<div class="services">
+
+<div class="card">
+<p>"Great work, everything automated perfectly."</p>
+<div>⭐⭐⭐⭐⭐</div>
+</div>
+
+<div class="card">
+<p>"Fast and professional. Highly recommend."</p>
+<div>⭐⭐⭐⭐⭐</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* THEME */
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+/* LANGUAGE */
+function setLang(lang){
+
+if(lang==='ua'){
+
+document.getElementById('subtitle').innerText="Розробка Telegram ботів, автоматизація та інтеграції платежів";
+document.getElementById('mainBtn').innerText="Зв'язатися";
+document.getElementById('servicesTitle').innerText="Послуги";
+document.getElementById('contactTitle').innerText="Контакт";
+document.getElementById('reviewsTitle').innerText="Відгуки";
+document.getElementById('aboutTitle').innerText="Про мене";
+
+/* УСЛУГИ */
+document.getElementById('botTitle').innerText="Telegram боти";
+document.getElementById('botDesc').innerText="Розробка ботів під ключ: ігри, підписки, платежі, реферальні системи та автоматизація.";
+
+document.getElementById('stripeTitle').innerText="Stripe інтеграція";
+document.getElementById('stripeDesc').innerText="Підключення оплат, webhook та повна автоматизація фінансових процесів.";
+
+document.getElementById('autoTitle').innerText="Автоматизація";
+document.getElementById('autoDesc').innerText="Автоматизація бізнес-процесів через Telegram та інтеграції.";
+
+document.getElementById('siteTitle').innerText="Сайти";
+document.getElementById('siteDesc').innerText="Створення лендингів та сайтів для бізнесу.";
+
+document.getElementById('parserTitle').innerText="Парсери";
+document.getElementById('parserDesc').innerText="Збір та обробка даних з сайтів.";
+
+document.getElementById('fixTitle').innerText="Доопрацювання проектів";
+document.getElementById('fixDesc').innerText="Виправлення та покращення існуючих систем.";
+
+/* ПРИМЕЧАНИЯ */
+document.getElementById('note1').innerText="Ціна залежить від складності та обговорюється індивідуально";
+document.getElementById('note2').innerText="Ціна залежить від складності та обговорюється індивідуально";
+document.getElementById('note3').innerText="Ціна залежить від складності та обговорюється індивідуально";
+document.getElementById('note4').innerText="Ціна залежить від складності та обговорюється індивідуально";
+document.getElementById('note5').innerText="Ціна залежить від складності та обговорюється індивідуально";
+document.getElementById('note6').innerText="Ціна залежить від складності та обговорюється індивідуально";
+
+/* ABOUT */
+document.getElementById('aboutText').innerText="Я займаюсь розробкою Telegram-ботів, автоматизацією та інтеграцією платіжних систем. Створюю рішення, які реально економлять час, спрощують процеси та збільшують прибуток.";
+
+/* CONTACT */
+document.getElementById('contactText').innerText="Опишіть задачу — я запропоную рішення та оціню вартість";
+
+/* REVIEWS */
+document.querySelectorAll('.reviews .card p')[0].innerText="Відмінна робота, все автоматизовано і працює стабільно.";
+document.querySelectorAll('.reviews .card p')[1].innerText="Швидко та професійно, рекомендую.";
+
+}
+
+if(lang==='en'){
+location.reload();
+}
+
+}
+
+/* ANIMATION */
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+document.querySelectorAll('.fade-in').forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
